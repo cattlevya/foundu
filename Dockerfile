@@ -1,5 +1,5 @@
 FROM php:8.4-apache
-RUN apt-get update && apt-get install -y libpq-dev libsqlite3-dev libzip-dev libpng-dev libonig-dev libxml2-dev unzip git curl nodejs npm && docker-php-ext-install pdo_pgsql pgsql pdo_sqlite mbstring xml curl zip gd bcmath intl && a2enmod rewrite && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y libpq-dev libsqlite3-dev libzip-dev libpng-dev libjpeg-dev libfreetype6-dev libonig-dev libxml2-dev libcurl4-openssl-dev libicu-dev unzip git curl nodejs npm && docker-php-ext-install pdo_pgsql pgsql pdo_sqlite mbstring xml curl zip gd bcmath intl && a2enmod rewrite && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 COPY . .
